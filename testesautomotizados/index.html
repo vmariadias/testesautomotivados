@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Função Soma</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+    .resultado {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    .passou {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .falhou {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Teste da Função Soma</h1>
+  <p>Este teste verifica se a função <code>soma(a, b)</code> retorna o valor correto.</p>
+  <div id="resultado"></div>
+  <script>
+    // Função que será testada
+    function soma(a, b) {
+      return a + b;
+    }
+    // Função de teste
+    function testarSoma() {
+      const casosTeste = [
+        {a: 2, b: 3, esperado: 5},
+        {a: -1, b: 1, esperado: 0},
+        {a: 0, b: 0, esperado: 0},
+        {a: 10, b: 5, esperado: 15}
+      ];
+      const resultadoDiv = document.getElementById("resultado");
+      resultadoDiv.innerHTML = "";
+      casosTeste.forEach((teste, index) =>  const obtido = soma(teste.a, teste.b);
+        const passou = obtido === teste.esperado;
+        const div = document.createElement("div");
+        div.className = "resultado " + (passou ? "passou" : "falhou");
+        div.textContent = Teste ${index + 1}: soma(${teste.a}, ${teste.b}) = ${obtido} → ${passou ? "✅ Passou" : `❌ Falhou (esperado ${teste.esperado})}`;
+        resultadoDiv.appendChild(div);
+      });
+    }
+    // Executa os testes ao carregar a página
+    testarSoma();
+  </script>
+</body>
+</html>
